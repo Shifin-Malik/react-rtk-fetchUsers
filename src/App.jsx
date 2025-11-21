@@ -5,12 +5,15 @@ import { useDispatch } from "react-redux";
 
 function App() {
   const dispatch = useDispatch();
-  const { users, show } = useSelector((state) => state.users);
+  const { users, show, isError, isLoading } = useSelector((state) => state.users);
 
   useEffect(() => {
     dispatch(userFetch());
   }, []);
   console.log(users);
+
+  if(isLoading) return <h1>Loading...</h1>
+  if(isError) return <h1>Error: {isError}</h1>
   return (
     <div>
       <h1>Users List:</h1>
